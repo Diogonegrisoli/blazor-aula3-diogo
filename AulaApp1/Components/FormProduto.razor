@@ -1,0 +1,25 @@
+<EditForm Model="produtoEmEdicao" OnValidSubmit="Enviar">
+    <DataAnnotationsValidator />
+    <label class="form-label">Nome</label>
+    <InputText class="form-control" @bind-Value="produtoEmEdicao.Nome" />
+    <ValidationMessage For="() => produtoEmEdicao.Nome" />
+    <label class="form-label">Preço</label>
+    <InputNumber class="form-control" @bind-Value="produtoEmEdicao.Preco" />
+    <ValidationMessage For="() => produtoEmEdicao.Preco" />
+    <label class="form-label">Quantidade</label>
+    <InputNumber class="form-control" @bind-Value="produtoEmEdicao.Quantidade" />
+    <button class="btn btn-primary" type="submit">Adicionar produto</button>
+</EditForm>
+
+@code {
+    private Produto produtoEmEdicao = new();
+
+    [Parameter]
+    public EventCallback<Produto> OnProdutoValido { get; set; }
+
+    private async Task Enviar()
+    {
+        await OnProdutoValido.InvokeAsync(produtoEmEdicao);
+        produtoEmEdicao = new Produto();
+    }
+}
